@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEBI Coffee Brain - 即时响应模式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            dark: '#3C2A21',
+                            medium: '#5C4033',
+                            light: '#D4A76A',
+                            cream: '#F5EFE0'
+                        },
+                        primary: '#165DFF',
+                        secondary: '#FF7D00',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-gray-800">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-coffee text-2xl text-coffee-dark"></i>
+                <span class="text-xl font-bold text-coffee-dark">JEBI Coffee Brain</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#revolution" class="text-coffee-medium hover:text-primary transition-colors font-medium">核心革命</a>
+                <a href="#process" class="text-coffee-medium hover:text-primary transition-colors font-medium">运作流程</a>
+                <a href="#architecture" class="text-coffee-medium hover:text-primary transition-colors font-medium">系统架构</a>
+                <a href="#advantages" class="text-coffee-medium hover:text-primary transition-colors font-medium">优势</a>
+                <a href="#challenges" class="text-coffee-medium hover:text-primary transition-colors font-medium">挑战</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-coffee-dark focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#revolution" class="text-coffee-medium hover:text-primary transition-colors py-2 border-b border-gray-100">核心革命</a>
+                <a href="#process" class="text-coffee-medium hover:text-primary transition-colors py-2 border-b border-gray-100">运作流程</a>
+                <a href="#architecture" class="text-coffee-medium hover:text-primary transition-colors py-2 border-b border-gray-100">系统架构</a>
+                <a href="#advantages" class="text-coffee-medium hover:text-primary transition-colors py-2 border-b border-gray-100">优势</a>
+                <a href="#challenges" class="text-coffee-medium hover:text-primary transition-colors py-2">挑战</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="pt-28 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-coffee-cream to-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-coffee-dark mb-6">
+                        JEBI Coffee Brain<br>
+                        <span class="text-primary">即时响应模式</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8">
+                        将系统的目标从"高效协同"提升到"实时触发、全链联动"的最高境界。一笔终端销售不再是交易的结束，而是触发整个产业链动态调整的<span class="font-semibold text-secondary">起始信号</span>。
+                    </p>
+                    <a href="#process" class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-md hover:bg-primary/90 transition-all transform hover:-translate-y-1">
+                        了解运作流程
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 animate-float">
+                        <img src="https://picsum.photos/id/431/600/400" alt="咖啡产业链可视化展示" class="rounded-xl shadow-2xl w-full">
+                        <div class="absolute -bottom-5 -right-5 bg-white p-4 rounded-lg shadow-lg">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="font-medium">实时响应中</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心革命 -->
+    <section id="revolution" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-coffee-dark mb-4">核心革命：从"计划驱动"到"事件驱动"</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-gray-50 p-8 rounded-xl shadow-lg transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4">
+                            <i class="fa fa-calendar text-2xl text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-coffee-medium">传统供应链：计划驱动</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">根据预测制定生产计划，然后执行。整个流程基于对未来需求的预估，而非实际市场反应。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-yellow-500 mt-1.5 mr-2"></i>
+                            <span>依赖历史数据和预测模型</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-yellow-500 mt-1.5 mr-2"></i>
+                            <span>固定的生产周期和库存策略</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-yellow-500 mt-1.5 mr-2"></i>
+                            <span>对市场变化反应滞后</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -left-4 top-1/2 -translate-y-1/2 text-5xl text-gray-300">
+                        <i class="fa fa-long-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl shadow-lg transform transition-all hover:-translate-y-2 hover:shadow-xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                            <i class="fa fa-bolt text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-coffee-medium">JEBI系统：事件驱动</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">一个最微观的事件（卖出一杯咖啡）会像涟漪一样，实时扩散至整个产业链。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                            <span>基于实时发生的实际交易</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                            <span>动态调整生产和库存</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                            <span>即时响应市场变化</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统运作流程 -->
+    <section id="process" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-coffee-dark mb-4">系统运作流程：一杯咖啡引发的智能连锁反应</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">假设客户小张在咖啡馆APP上下单了一杯【哥伦比亚水洗瑰夏冰美式】</p>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+            
+            <!-- 流程步骤 -->
+            <div class="relative">
+                <!-- 连接线 -->
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform -translate-x-1/2"></div>
+                
+                <!-- 步骤1 -->
+                <div class="mb-16 md:mb-24 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:order-1">
+                            <h3 class="text-xl font-semibold text-coffee-dark mb-3">第1步：终端销售（事件触发）</h3>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <p class="text-gray-700 mb-4"><span class="font-medium">动作：</span>店员确认制作完成，或在自助点单机/APP上，小张点击"取餐"后，POS系统生成"销售完成"事件。</p>
+                                <p class="text-gray-700 mb-2"><span class="font-medium">数据包：</span></p>
+                                <div class="bg-gray-50 p-4 rounded text-sm font-mono text-gray-700 overflow-x-auto">
+{ 订单ID: 001,<br>
+  产品: 哥伦比亚瑰夏冰美式,<br>
+  规格: 大杯,<br>
+  时间戳: 2023-10-27 14:30:05,<br>
+  门店: 上海淮海路店 }
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-12 flex justify-center relative z-10 md:order-2">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg">1</div>
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 md:order-3">
+                            <img src="https://picsum.photos/id/425/500/300" alt="咖啡销售终端" class="rounded-lg shadow-md w-full">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="mb-16 md:mb-24 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:order-1">
+                            <img src="https://picsum.photos/id/180/500/300" alt="AI控制室" class="rounded-lg shadow-md w-full">
+                        </div>
+                        
+                        <div class="md:w-12 flex justify-center relative z-10 md:order-2">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg">2</div>
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 md:order-3">
+                            <h3 class="text-xl font-semibold text-coffee-dark mb-3">第2步：AI控制室即时响应</h3>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <p class="text-gray-700 mb-3"><span class="font-medium">"阿波罗"智能体（销售先知）立刻行动：</span></p>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span><span class="font-medium">实时分析：</span>识别出这是一杯使用"哥伦比亚水洗瑰夏"咖啡豆的饮品。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span><span class="font-medium">消耗计算：</span>根据预设的配方表计算出本次销售消耗的具体原材料。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span><span class="font-medium">生成事件：</span>向中央指挥智能体"宙斯"发出消耗报告。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="mb-16 md:mb-24 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:order-1">
+                            <h3 class="text-xl font-semibold text-coffee-dark mb-3">第3步：全局调度与指令下发</h3>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <p class="text-gray-700 mb-3"><span class="font-medium">"宙斯"智能体（总指挥）接收事件，并在毫秒内完成以下连锁决策：</span></p>
+                                <ol class="space-y-2 text-gray-700 list-decimal list-inside md:list-outside md:mr-4">
+                                    <li>更新库存：立即扣减淮海路店对应的原材料库存。</li>
+                                    <li>触发补货检查：检查该门店的哥伦比亚瑰夏豆库存是否低于安全阈值。</li>
+                                    <li>生成补货指令（如果需要）：若库存过低，立即向"赫尔墨斯"智能体发出指令。</li>
+                                    <li>触发生产建议：向"赫菲斯托斯"智能体发出预警。</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-12 flex justify-center relative z-10 md:order-2">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg">3</div>
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 md:order-3">
+                            <img src="https://picsum.photos/id/3/500/300" alt="全局调度中心" class="rounded-lg shadow-md w-full">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤4 -->
+                <div class="mb-16 md:mb-24 relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 mb-8 md:mb-0 md:order-1">
+                            <img src="https://picsum.photos/id/287/500/300" alt="供应链与生产" class="rounded-lg shadow-md w-full">
+                        </div>
+                        
+                        <div class="md:w-12 flex justify-center relative z-10 md:order-2">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg">4</div>
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 md:order-3">
+                            <h3 class="text-xl font-semibold text-coffee-dark mb-3">第4步：供应链与生产端自动执行</h3>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <p class="text-gray-700 mb-3"><span class="font-medium">"赫尔墨斯"智能体（物流调度）接到补货指令后：</span></p>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-truck text-secondary mt-1 mr-2"></i>
+                                        <span>自动查询最近的中央仓库或烘焙工坊库存。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-truck text-secondary mt-1 mr-2"></i>
+                                        <span>生成最优的物流配送任务，分配给骑手或物流车辆。</span>
+                                    </li>
+                                </ul>
+                                
+                                <p class="text-gray-700 mb-3"><span class="font-medium">"赫菲斯托斯"智能体（烘焙大师）接到生产建议后：</span></p>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-fire text-secondary mt-1 mr-2"></i>
+                                        <span>查看熟豆库存，并进一步查看生豆库存。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-fire text-secondary mt-1 mr-2"></i>
+                                        <span>自动安排烘焙机在用电低谷时段进行烘焙，以节约成本。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤5 -->
+                <div class="relative">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:order-1">
+                            <h3 class="text-xl font-semibold text-coffee-dark mb-3">第5步：溯源与种植端优化（终极闭环）</h3>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <p class="text-gray-700 mb-3"><span class="font-medium">全程溯源：</span>小张在APP上可以直接看到这杯咖啡的"生命旅程"，从种植到制作的全过程。这种极致的透明度是强大的品牌故事。</p>
+                                
+                                <p class="text-gray-700 mb-3"><span class="font-medium">种植端优化（"盖亚"的长期学习）：</span></p>
+                                <p class="text-gray-700">
+                                    "宙斯"智能体会将"哥伦比亚瑰夏豆热销"这一市场趋势，作为一个长期学习信号反馈给"盖亚"智能体，据此调整种植计划："市场需求旺盛，下一次播种周期，将哥伦比亚瑰夏的种植面积从15%提升到20%。"
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-12 flex justify-center relative z-10 md:order-2">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg">5</div>
+                        </div>
+                        
+                        <div class="md:w-1/2 md:pl-12 md:order-3">
+                            <img src="https://picsum.photos/id/431/500/300" alt="咖啡种植与溯源" class="rounded-lg shadow-md w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统架构 -->
+    <section id="architecture" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-coffee-dark mb-4">重新规划的系统架构强调"实时响应"</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">整个系统的架构需要极强的实时处理能力，以下是关键技术组件</p>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 组件1 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fa fa-exchange text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-coffee-dark mb-3">事件流平台</h3>
+                    <p class="text-gray-600">使用如 Apache Kafka 或 AWS Kinesis 等技术，确保海量的销售事件能够被实时、有序、可靠地传递到AI控制室。</p>
+                </div>
+                
+                <!-- 组件2 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fa fa-database text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-coffee-dark mb-3">实时数据仓库</h3>
+                    <p class="text-gray-600">数据中台必须支持毫秒级的数据更新和查询，以便库存扣减、阈值判断等操作瞬间完成。</p>
+                </div>
+                
+                <!-- 组件3 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fa fa-cubes text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-coffee-dark mb-3">微服务架构</h3>
+                    <p class="text-gray-600">每个智能体都是一个独立的、可随时被事件触发的微服务，成本极低且响应极快。</p>
+                </div>
+                
+                <!-- 组件4 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-5">
+                        <i class="fa fa-cogs text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-coffee-dark mb-3">规则引擎</h3>
+                    <p class="text-gray-600">"宙斯"智能体内置强大的引擎，可以灵活定义各种业务规则，并编排复杂的跨部门工作流。</p>
+                </div>
+            </div>
+            
+            <!-- 系统架构图 -->
+            <div class="mt-16 bg-gray-50 p-6 rounded-xl shadow-md">
+                <h3 class="text-xl font-semibold text-coffee-dark mb-6 text-center">系统架构示意图</h3>
+                <div class="relative w-full h-[400px]">
+                    <canvas id="architectureChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 颠覆性优势 -->
+    <section id="advantages" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-coffee-dark mb-4">此模式带来的颠覆性优势</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white rounded-xl p-8 shadow-md flex">
+                    <div class="mr-6 text-primary text-3xl">
+                        <i class="fa fa-balance-scale"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-coffee-dark mb-3">逼近"零库存"</h3>
+                        <p class="text-gray-600">供应链完全由真实需求拉动，而非模糊预测，极大减少资金占用。通过实时响应市场需求，实现库存的精准控制。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-md flex">
+                    <div class="mr-6 text-primary text-3xl">
+                        <i class="fa fa-tachometer"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-coffee-dark mb-3">极致效率</h3>
+                        <p class="text-gray-600">全流程自动化，消除人为延迟和错误。从销售到生产的整个链条无需人工干预，大幅提升运营效率。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-md flex">
+                    <div class="mr-6 text-primary text-3xl">
+                        <i class="fa fa-shopping-cart"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-coffee-dark mb-3">100%需求驱动</h3>
+                        <p class="text-gray-600">生产计划完全根据消费者用钱包投出的票来决定，极大降低滞销风险，确保资源投入到最受欢迎的产品上。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-md flex">
+                    <div class="mr-6 text-primary text-3xl">
+                        <i class="fa fa-smile-o"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-coffee-dark mb-3">无敌的客户体验</h3>
+                        <p class="text-gray-600">客户能感受到品牌背后的极致科技感和责任感，通过产品溯源增强信任感和品牌忠诚度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实施挑战与建议 -->
+    <section id="challenges" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-coffee-dark mb-4">实施挑战与建议</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-semibold text-coffee-dark mb-6 flex items-center">
+                        <i class="fa fa-exclamation-triangle text-yellow-500 mr-3"></i>
+                        主要挑战
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h4 class="font-medium text-orange-800 mb-2">技术复杂度极高</h4>
+                            <p class="text-gray-600">需要顶尖的架构师和AI团队来设计和实施这套复杂的实时响应系统。</p>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h4 class="font-medium text-orange-800 mb-2">数据精度要求苛刻</h4>
+                            <p class="text-gray-600">终端POS的配方管理、库存计量必须绝对准确，否则"垃圾进，垃圾出"，影响整个系统的决策。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold text-coffee-dark mb-6 flex items-center">
+                        <i class="fa fa-lightbulb-o text-primary mr-3"></i>
+                        实施建议
+                    </h3>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="font-medium text-blue-800 mb-4">分阶段实施策略</h4>
+                        
+                        <div class="relative pl-8 pb-6 border-l-2 border-blue-200">
+                            <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[7px] top-0"></div>
+                            <h5 class="font-medium text-blue-700 mb-1">第一阶段</h5>
+                            <p class="text-gray-600">实现【销售 -> 门店库存预警】的闭环</p>
+                        </div>
+                        
+                        <div class="relative pl-8 pb-6 border-l-2 border-blue-200">
+                            <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[7px] top-0"></div>
+                            <h5 class="font-medium text-blue-700 mb-1">第二阶段</h5>
+                            <p class="text-gray-600">实现【门店预警 -> 自动补货】的功能</p>
+                        </div>
+                        
+                        <div class="relative pl-8">
+                            <div class="absolute w-4 h-4 bg-blue-500 rounded-full -left-[7px] top-0"></div>
+                            <h5 class="font-medium text-blue-700 mb-1">第三阶段</h5>
+                            <p class="text-gray-600">实现【汇总需求 -> 触发生产 -> 优化种植】的终极闭环</p>
+                        </div>
+                        
+                        <p class="mt-4 text-gray-700 italic">每一步都稳定后，再进入下一步，确保系统的可靠性和有效性。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-coffee-dark text-white p-8 rounded-xl">
+                <p class="text-lg md:text-xl text-center max-w-3xl mx-auto">
+                    这个"即时响应模式"是供应链管理的圣杯，企业将不仅是一家咖啡公司，而是一个高度智能、自适应、不断进化的"生命体"。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-coffee-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-coffee text-2xl text-coffee-light"></i>
+                        <span class="text-xl font-bold">JEBI Coffee Brain</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">即时响应模式 - 咖啡产业链的未来</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#revolution" class="text-gray-300 hover:text-white transition-colors">核心革命</a>
+                    <a href="#process" class="text-gray-300 hover:text-white transition-colors">运作流程</a>
+                    <a href="#architecture" class="text-gray-300 hover:text-white transition-colors">系统架构</a>
+                    <a href="#advantages" class="text-gray-300 hover:text-white transition-colors">优势</a>
+                    <a href="#challenges" class="text-gray-300 hover:text-white transition-colors">挑战</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 JEBI Coffee Brain. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform transition-all scale-0 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+                
+                backToTop.classList.remove('scale-0');
+                backToTop.classList.add('scale-100');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+                
+                backToTop.classList.add('scale-0');
+                backToTop.classList.remove('scale-100');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 系统架构图表
+        window.addEventListener('load', function() {
+            const ctx = document.getElementById('architectureChart').getContext('2d');
+            
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['传统供应链', 'JEBI Coffee Brain'],
+                    datasets: [
+                        {
+                            label: '响应速度（秒）',
+                            data: [3600, 0.1],
+                            backgroundColor: 'rgba(22, 93, 255, 0.7)',
+                            borderColor: 'rgba(22, 93, 255, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '库存周转率（次/月）',
+                            data: [4, 15],
+                            backgroundColor: 'rgba(255, 125, 0, 0.7)',
+                            borderColor: 'rgba(255, 125, 0, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '人工干预率（%）',
+                            data: [85, 5],
+                            backgroundColor: 'rgba(72, 187, 120, 0.7)',
+                            borderColor: 'rgba(72, 187, 120, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: '传统供应链 vs JEBI系统关键指标对比'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    
